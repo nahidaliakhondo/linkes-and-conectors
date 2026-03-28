@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Writing Connectors & Linking Phrases</title>
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            
+            /* Category Colors */
+            --cat-adding: #3b82f6;      /* Blue */
+            --cat-contrast: #f97316;    /* Orange */
+            --cat-cause: #10b981;       /* Green */
+            --cat-examples: #8b5cf6;    /* Purple */
+            --cat-emphasis: #ec4899;    /* Pink */
+            --cat-sequence: #06b6d4;    /* Cyan */
+            --cat-conclusion: #6366f1;  /* Indigo */
+            --cat-condition: #eab308;   /* Yellow */
+            --cat-reference: #84cc16;   /* Lime */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            color: #0f172a;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        /* Filter Buttons */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px dashed var(--border-color);
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid transparent;
+            border-radius: 999px;
+            background: white;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .filter-btn.active {
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+            transform: translateY(0);
+        }
+
+        /* Filter Button Specific Colors */
+        .btn-all.active { background: #333; color: white; border-color: #333; }
+        .btn-adding { color: var(--cat-adding); border-color: var(--cat-adding); }
+        .btn-adding.active { background: var(--cat-adding); color: white; }
+        .btn-contrast { color: var(--cat-contrast); border-color: var(--cat-contrast); }
+        .btn-contrast.active { background: var(--cat-contrast); color: white; }
+        .btn-cause { color: var(--cat-cause); border-color: var(--cat-cause); }
+        .btn-cause.active { background: var(--cat-cause); color: white; }
+        .btn-examples { color: var(--cat-examples); border-color: var(--cat-examples); }
+        .btn-examples.active { background: var(--cat-examples); color: white; }
+        .btn-emphasis { color: var(--cat-emphasis); border-color: var(--cat-emphasis); }
+        .btn-emphasis.active { background: var(--cat-emphasis); color: white; }
+        .btn-sequence { color: var(--cat-sequence); border-color: var(--cat-sequence); }
+        .btn-sequence.active { background: var(--cat-sequence); color: white; }
+        .btn-conclusion { color: var(--cat-conclusion); border-color: var(--cat-conclusion); }
+        .btn-conclusion.active { background: var(--cat-conclusion); color: white; }
+        .btn-condition { color: #b45309; border-color: var(--cat-condition); } /* Darker text for readability */
+        .btn-condition.active { background: var(--cat-condition); color: #fff; }
+        .btn-reference { color: #4d7c0f; border-color: var(--cat-reference); }
+        .btn-reference.active { background: var(--cat-reference); color: white; }
+
+        /* Sections */
+        .category-section {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .category-section h2 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .usage-note {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            border-left: 3px solid var(--border-color);
+            padding-left: 1rem;
+        }
+
+        /* Chips */
+        .chips-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .chip {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: white;
+        }
+
+        /* Chip Specific Colors */
+        .adding .chip { background-color: var(--cat-adding); }
+        .adding h2 { color: var(--cat-adding); }
+        .contrast .chip { background-color: var(--cat-contrast); }
+        .contrast h2 { color: var(--cat-contrast); }
+        .cause .chip { background-color: var(--cat-cause); }
+        .cause h2 { color: var(--cat-cause); }
+        .examples .chip { background-color: var(--cat-examples); }
+        .examples h2 { color: var(--cat-examples); }
+        .emphasis .chip { background-color: var(--cat-emphasis); }
+        .emphasis h2 { color: var(--cat-emphasis); }
+        .sequence .chip { background-color: var(--cat-sequence); }
+        .sequence h2 { color: var(--cat-sequence); }
+        .conclusion .chip { background-color: var(--cat-conclusion); }
+        .conclusion h2 { color: var(--cat-conclusion); }
+        .condition .chip { background-color: var(--cat-condition); color: #fff; text-shadow: 0 1px 1px rgba(0,0,0,0.2); }
+        .condition h2 { color: #b45309; }
+        .reference .chip { background-color: var(--cat-reference); color: #fff; text-shadow: 0 1px 1px rgba(0,0,0,0.2); }
+        .reference h2 { color: #4d7c0f; }
+
+        @media (max-width: 600px) {
+            .filter-btn { font-size: 0.8rem; padding: 0.4rem 0.8rem; }
+            h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>IELTS Writing Connectors</h1>
+        <p class="subtitle">Filter and explore linking words to improve your Coherence and Cohesion score.</p>
+
+        <nav class="filters" id="filter-nav">
+            <button class="filter-btn btn-all active" data-filter="all">All Categories</button>
+            <button class="filter-btn btn-adding" data-filter="adding">Adding Info</button>
+            <button class="filter-btn btn-contrast" data-filter="contrast">Contrast</button>
+            <button class="filter-btn btn-cause" data-filter="cause">Cause & Effect</button>
+            <button class="filter-btn btn-examples" data-filter="examples">Examples</button>
+            <button class="filter-btn btn-emphasis" data-filter="emphasis">Emphasis</button>
+            <button class="filter-btn btn-sequence" data-filter="sequence">Sequencing</button>
+            <button class="filter-btn btn-conclusion" data-filter="conclusion">Conclusion</button>
+            <button class="filter-btn btn-condition" data-filter="condition">Condition</button>
+            <button class="filter-btn btn-reference" data-filter="reference">Reference</button>
+        </nav>
+
+        <main id="content">
+            
+            <section class="category-section adding" data-category="adding">
+                <h2>Adding Information</h2>
+                <p class="usage-note">Use these to build upon a point, add supporting evidence, or introduce an additional argument.</p>
+                <div class="chips-container">
+                    <span class="chip">Furthermore</span>
+                    <span class="chip">Moreover</span>
+                    <span class="chip">In addition</span>
+                    <span class="chip">Additionally</span>
+                    <span class="chip">Not only... but also</span>
+                    <span class="chip">As well as</span>
+                    <span class="chip">Coupled with</span>
+                </div>
+            </section>
+
+            <section class="category-section contrast" data-category="contrast">
+                <h2>Contrast & Concession</h2>
+                <p class="usage-note">Use these to introduce opposing views, show exceptions, or highlight differences between two ideas.</p>
+                <div class="chips-container">
+                    <span class="chip">However</span>
+                    <span class="chip">Nevertheless</span>
+                    <span class="chip">On the other hand</span>
+                    <span class="chip">Although</span>
+                    <span class="chip">Even though</span>
+                    <span class="chip">Conversely</span>
+                    <span class="chip">In contrast</span>
+                    <span class="chip">Despite this</span>
+                </div>
+            </section>
+
+            <section class="category-section cause" data-category="cause">
+                <h2>Cause & Effect</h2>
+                <p class="usage-note">Use these to link reasons with their outcomes or to explain the consequences of an action.</p>
+                <div class="chips-container">
+                    <span class="chip">Therefore</span>
+                    <span class="chip">Consequently</span>
+                    <span class="chip">As a result</span>
+                    <span class="chip">Due to</span>
+                    <span class="chip">Because of</span>
+                    <span class="chip">Thus</span>
+                    <span class="chip">Hence</span>
+                    <span class="chip">For this reason</span>
+                </div>
+            </section>
+
+            <section class="category-section examples" data-category="examples">
+                <h2>Examples & Illustration</h2>
+                <p class="usage-note">Use these to clarify a complex point by providing specific real-world examples.</p>
+                <div class="chips-container">
+                    <span class="chip">For example</span>
+                    <span class="chip">For instance</span>
+                    <span class="chip">Namely</span>
+                    <span class="chip">Such as</span>
+                    <span class="chip">To illustrate</span>
+                    <span class="chip">Specifically</span>
+                    <span class="chip">A clear example of this is</span>
+                </div>
+            </section>
+
+            <section class="category-section emphasis" data-category="emphasis">
+                <h2>Emphasis & Clarification</h2>
+                <p class="usage-note">Use these to highlight a crucial point, state something more clearly, or draw the reader's attention.</p>
+                <div class="chips-container">
+                    <span class="chip">Indeed</span>
+                    <span class="chip">Clearly</span>
+                    <span class="chip">Obviously</span>
+                    <span class="chip">Notably</span>
+                    <span class="chip">Particularly</span>
+                    <span class="chip">In fact</span>
+                    <span class="chip">To put it simply</span>
+                </div>
+            </section>
+
+            <section class="category-section sequence" data-category="sequence">
+                <h2>Sequencing & Ordering</h2>
+                <p class="usage-note">Use these to logically structure paragraphs or map out step-by-step processes.</p>
+                <div class="chips-container">
+                    <span class="chip">Firstly / Secondly</span>
+                    <span class="chip">Initially</span>
+                    <span class="chip">Subsequently</span>
+                    <span class="chip">Meanwhile</span>
+                    <span class="chip">Following this</span>
+                    <span class="chip">Finally</span>
+                    <span class="chip">Lastly</span>
+                </div>
+            </section>
+
+            <section class="category-section conclusion" data-category="conclusion">
+                <h2>Conclusion & Summary</h2>
+                <p class="usage-note">Use these only in your final paragraph to wrap up your arguments and state your final position.</p>
+                <div class="chips-container">
+                    <span class="chip">In conclusion</span>
+                    <span class="chip">To sum up</span>
+                    <span class="chip">Ultimately</span>
+                    <span class="chip">Overall</span>
+                    <span class="chip">Taking everything into consideration</span>
+                    <span class="chip">To conclude</span>
+                </div>
+            </section>
+
+            <section class="category-section condition" data-category="condition">
+                <h2>Condition & Possibility</h2>
+                <p class="usage-note">Use these to discuss hypothetical situations, propose solutions, or show dependencies.</p>
+                <div class="chips-container">
+                    <span class="chip">If</span>
+                    <span class="chip">Unless</span>
+                    <span class="chip">Provided that</span>
+                    <span class="chip">As long as</span>
+                    <span class="chip">Otherwise</span>
+                    <span class="chip">In the event of</span>
+                    <span class="chip">Assuming that</span>
+                </div>
+            </section>
+
+            <section class="category-section reference" data-category="reference">
+                <h2>Reference & Cohesion</h2>
+                <p class="usage-note">Use these to refer back to previous points or to introduce a specific aspect of a broader topic.</p>
+                <div class="chips-container">
+                    <span class="chip">Regarding</span>
+                    <span class="chip">In terms of</span>
+                    <span class="chip">With respect to</span>
+                    <span class="chip">As for</span>
+                    <span class="chip">Concerning</span>
+                    <span class="chip">With regards to</span>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const buttons = document.querySelectorAll(".filter-btn");
+            const sections = document.querySelectorAll(".category-section");
+
+            buttons.forEach(button => {
+                button.addEventListener("click", () => {
+                    // Remove active class from all buttons
+                    buttons.forEach(btn => btn.classList.remove("active"));
+                    
+                    // Add active class to clicked button
+                    button.classList.add("active");
+
+                    // Get the filter category
+                    const filterValue = button.getAttribute("data-filter");
+
+                    // Show/Hide sections based on filter
+                    sections.forEach(section => {
+                        if (filterValue === "all") {
+                            section.style.display = "block";
+                        } else {
+                            if (section.getAttribute("data-category") === filterValue) {
+                                section.style.display = "block";
+                            } else {
+                                section.style.display = "none";
+                            }
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
