@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Band 7/8 Vocabulary</title>
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-hover: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: #0f172a;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid;
+            border-radius: 9999px;
+            background: transparent;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            color: white !important;
+        }
+
+        /* Categories */
+        .category-section {
+            margin-bottom: 4rem;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .category-header {
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+
+        .category-title {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-tip {
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-muted);
+        }
+
+        /* Word Chips Grid */
+        .words-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Individual Chip */
+        .word-chip {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            overflow: hidden;
+            transition: var(--transition);
+            border-top: 4px solid;
+        }
+
+        .word-chip:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+
+        .chip-header {
+            padding: 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .word-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .toggle-icon {
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .word-chip.expanded .toggle-icon {
+            transform: rotate(45deg);
+        }
+
+        .chip-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            background-color: #fbfbfb;
+        }
+
+        .word-chip.expanded .chip-content {
+            max-height: 300px; /* Arbitrary large enough height */
+        }
+
+        .content-inner {
+            padding: 0 1.25rem 1.25rem 1.25rem;
+        }
+
+        .definition {
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--text-main);
+        }
+
+        .example {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            border-left: 3px solid #cbd5e1;
+            padding-left: 0.75rem;
+            font-style: italic;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>IELTS Band 7/8 Lexical Resource</h1>
+        <p class="subtitle">Master these 80 essential terms to elevate your Task 2 essays and Speaking responses.</p>
+        <div class="filters" id="filter-container">
+            <button class="filter-btn active" data-filter="all" style="border-color: #475569; color: #475569;" onmouseover="this.style.backgroundColor='#475569'" onmouseout="if(!this.classList.contains('active')) this.style.backgroundColor='transparent'">All Categories</button>
+            </div>
+    </header>
+
+    <main id="categories-container">
+        </main>
+</div>
+
+<script>
+const vocabData = [
+    {
+        id: "society",
+        title: "Society & Social Issues",
+        color: "#3b82f6", // Blue
+        tip: "Using precise sociological terms demonstrates an ability to discuss complex demographic and cultural shifts, which is highly rewarded in Task 2 essays.",
+        words: [
+            { word: "Stratification", def: "Division of society into hierarchical layers", ex: "The rigid social stratification of the era prevented meaningful upward mobility for the working classes." },
+            { word: "Disenfranchised", def: "Deprived of rights or power", ex: "Decades of systemic neglect have left the urban poor feeling thoroughly disenfranchised from the political process." },
+            { word: "Cohesion", def: "Unity and togetherness within a group", ex: "Community centers play a pivotal role in fostering social cohesion within highly diverse neighborhoods." },
+            { word: "Marginalised", def: "Pushed to the edges of society, ignored", ex: "Policies must be implemented to ensure that marginalised communities receive equitable access to healthcare." },
+            { word: "Proliferation", def: "Rapid spread or increase of something", ex: "The proliferation of digital media has fundamentally altered how society consumes information." },
+            { word: "Disparity", def: "A noticeable difference or inequality", ex: "There remains a glaring economic disparity between urban metropolises and rural provinces." },
+            { word: "Assimilation", def: "Process of absorbing into a dominant culture", ex: "Successful cultural assimilation requires a delicate balance between adopting new customs and preserving one's heritage." },
+            { word: "Polarisation", def: "Division into two opposite extremes", ex: "The increasing political polarisation is making bipartisan legislation exceedingly difficult to pass." },
+            { word: "Stigma", def: "Deep social disapproval or disgrace", ex: "Fortunately, the stigma traditionally attached to seeking therapy has diminished significantly in recent years." },
+            { word: "Demographic", def: "Relating to the structure of a population", ex: "An aging demographic presents unprecedented challenges for national pension schemes." }
+        ]
+    },
+    {
+        id: "economy",
+        title: "Economy & Finance",
+        color: "#10b981", // Emerald Green
+        tip: "Financial terminology allows you to articulate the systemic causes and effects of global economic trends with precision.",
+        words: [
+            { word: "Austerity", def: "Government cuts to reduce debt", ex: "Severe austerity measures were introduced in an attempt to stabilize the nation's soaring deficit." },
+            { word: "Fiscal", def: "Relating to government revenue and spending", ex: "The administration's fiscal policies have been criticized for disproportionately favoring multinational corporations." },
+            { word: "Stagnation", def: "Lack of growth or development", ex: "Following a decade of rapid expansion, the real estate market has entered a period of prolonged stagnation." },
+            { word: "Remittance", def: "Money sent home by workers abroad", ex: "The national economy is heavily reliant on the remittance sent by expatriate workers." },
+            { word: "Dispossession", def: "Being deprived of land or property", ex: "Urban gentrification often leads to the systematic dispossession of lower-income families." },
+            { word: "Volatility", def: "Tendency to change rapidly and unpredictably", ex: "Investors must be prepared to navigate the extreme volatility inherent in cryptocurrency markets." },
+            { word: "Subsidise", def: "Support financially with public money", ex: "Governments should subsidise renewable energy initiatives rather than propping up failing fossil fuel industries." },
+            { word: "Commodification", def: "Turning something into a product for profit", ex: "Critics argue that the commodification of education compromises academic integrity." },
+            { word: "Inflation", def: "General rise in prices over time", ex: "Unchecked inflation rapidly erodes the purchasing power of the middle class." },
+            { word: "Outsourcing", def: "Hiring external parties to do work", ex: "While outsourcing reduces overhead costs, it can occasionally lead to a decline in customer service quality." }
+        ]
+    },
+    {
+        id: "environment",
+        title: "Environment & Climate",
+        color: "#059669", // Teal/Forest
+        tip: "Employing specific ecological vocabulary shows examiners you can move beyond basic environmental complaints to scientific and systemic analysis.",
+        words: [
+            { word: "Mitigation", def: "Reducing the severity of environmental damage", ex: "Effective climate change mitigation requires a coordinated global transition away from carbon-heavy industries." },
+            { word: "Biodiversity", def: "Variety of life in a given ecosystem", ex: "The destruction of coral reefs poses an existential threat to marine biodiversity." },
+            { word: "Desertification", def: "Fertile land turning into desert", ex: "Unsustainable agricultural practices have accelerated the rate of desertification in arid regions." },
+            { word: "Emissions", def: "Gases released into the atmosphere", ex: "Strict legislation must be enacted to curb industrial greenhouse gas emissions." },
+            { word: "Sustainability", def: "Meeting needs without harming future generations", ex: "Urban planners must prioritize sustainability when designing the smart cities of the future." },
+            { word: "Deforestation", def: "Large-scale removal of forests", ex: "Rampant deforestation in the Amazon basin has devastating implications for global oxygen levels." },
+            { word: "Ecosystem", def: "A community of organisms and their environment", ex: "Introducing foreign species can irreparably disrupt the delicate balance of a local ecosystem." },
+            { word: "Anthropogenic", def: "Caused or influenced by human activity", ex: "There is overwhelming scientific consensus that current global warming trends are primarily anthropogenic." },
+            { word: "Carbon footprint", def: "Total greenhouse gases produced by a person/organization", ex: "Consumers are increasingly seeking out brands that actively work to reduce their corporate carbon footprint." },
+            { word: "Reforestation", def: "Replanting trees in deforested areas", ex: "Aggressive reforestation programs are essential to restore natural habitats and absorb atmospheric carbon." }
+        ]
+    },
+    {
+        id: "education",
+        title: "Education & Learning",
+        color: "#f59e0b", // Amber/Orange
+        tip: "Educational jargon elevates your arguments regarding academic methodologies and childhood development, showing nuance beyond 'good' or 'bad' schooling.",
+        words: [
+            { word: "Pedagogy", def: "The method and practice of teaching", ex: "Modern pedagogy emphasizes student-led inquiry rather than passive listening." },
+            { word: "Rote learning", def: "Memorisation without deeper understanding", ex: "An over-reliance on rote learning fails to equip students with the analytical skills required in the modern workplace." },
+            { word: "Critical thinking", def: "Analysing facts to form a reasoned judgement", ex: "A university education should fundamentally foster critical thinking rather than merely dispensing facts." },
+            { word: "Curriculum", def: "Subjects and content taught in a school", ex: "The national curriculum must be updated to include comprehensive digital literacy programs." },
+            { word: "Vocational", def: "Relating to practical job skills and training", ex: "There is a pressing need to destigmatize vocational training, as skilled trades are essential to the economy." },
+            { word: "Literacy", def: "Ability to read and write competently", ex: "Improving adult literacy rates is intrinsically linked to alleviating multi-generational poverty." },
+            { word: "Holistic", def: "Considering the whole person, not just academics", ex: "A holistic approach to education prioritizes emotional intelligence alongside academic excellence." },
+            { word: "Standardised", def: "Made uniform across all cases", ex: "Standardised testing is frequently criticized for failing to account for diverse learning styles." },
+            { word: "Cognitive", def: "Relating to mental processes like thinking and learning", ex: "Early childhood interventions significantly boost the cognitive development of children from disadvantaged backgrounds." },
+            { word: "Nurture", def: "Encourage development through environment and care", ex: "Parents must cultivate an environment that nurtures intellectual curiosity from a young age." }
+        ]
+    },
+    {
+        id: "technology",
+        title: "Technology & Innovation",
+        color: "#8b5cf6", // Purple
+        tip: "Advanced tech vocabulary helps you concisely describe the rapid evolution of digital landscapes and its profound societal implications.",
+        words: [
+            { word: "Automation", def: "Using machines to perform human tasks", ex: "The widespread automation of manufacturing poses a significant threat to unskilled manual labor." },
+            { word: "Algorithm", def: "A set of rules followed by a computer", ex: "Social media platforms utilize complex algorithms to curate content and maximize user engagement." },
+            { word: "Surveillance", def: "Close observation, especially by authorities", ex: "The proliferation of facial recognition technology has sparked intense debates regarding state surveillance and privacy." },
+            { word: "Disruption", def: "Technology that radically changes an industry", ex: "Ride-sharing applications caused massive disruption to the traditional taxi industry worldwide." },
+            { word: "Proliferation", def: "Rapid spread of technology across society", ex: "The proliferation of smartphones has made global connectivity an expectation rather than a luxury." },
+            { word: "Obsolescence", def: "Becoming outdated or no longer useful", ex: "Planned obsolescence is a controversial corporate strategy designed to force consumers to upgrade devices frequently." },
+            { word: "Connectivity", def: "Degree to which devices or people are linked", ex: "Enhanced global connectivity has facilitated the rise of the remote workforce." },
+            { word: "Artificial intelligence", def: "Machine simulation of human intelligence", ex: "The integration of artificial intelligence into healthcare could revolutionize diagnostic accuracy." },
+            { word: "Cybersecurity", def: "Protection of systems from digital attacks", ex: "As financial transactions move online, robust cybersecurity measures are no longer optional for businesses." },
+            { word: "Innovation", def: "Introducing new ideas, methods, or products", ex: "Technological innovation is the primary catalyst for economic growth in the 21st century." }
+        ]
+    },
+    {
+        id: "health",
+        title: "Health & Medicine",
+        color: "#ef4444", // Red
+        tip: "Medical and epidemiological terms display your competence in discussing public health crises and lifestyle diseases accurately.",
+        words: [
+            { word: "Sedentary", def: "Physically inactive lifestyle", ex: "The modern office environment inherently promotes a sedentary lifestyle, leading to numerous health complications." },
+            { word: "Malnutrition", def: "Lack of proper nutrition", ex: "Despite global economic advancements, severe malnutrition remains a pressing issue in developing nations." },
+            { word: "Epidemiology", def: "Study of how diseases spread in populations", ex: "Advancements in epidemiology allow governments to predict and contain viral outbreaks more effectively." },
+            { word: "Preventable", def: "Able to be stopped before it occurs", ex: "A significant percentage of hospital admissions are for preventable conditions linked to poor dietary choices." },
+            { word: "Chronic", def: "Persisting for a long time", ex: "The healthcare system is increasingly burdened by the management of chronic illnesses like diabetes." },
+            { word: "Mortality", def: "Death rate in a population", ex: "Improved sanitation and vaccination programs have drastically reduced infant mortality rates globally." },
+            { word: "Obesity", def: "Excessive body fat harmful to health", ex: "Childhood obesity has reached epidemic proportions due to the ubiquity of processed foods." },
+            { word: "Immunisation", def: "Protecting against disease through vaccines", ex: "Mandatory immunisation programs are crucial for maintaining herd immunity within a population." },
+            { word: "Mental wellbeing", def: "State of psychological health and balance", ex: "Employers are beginning to recognize that prioritizing staff mental wellbeing directly boosts productivity." },
+            { word: "Pandemic", def: "Disease outbreak spreading across countries", ex: "The economic fallout of a global pandemic can take decades to fully recover from." }
+        ]
+    },
+    {
+        id: "government",
+        title: "Government & Politics",
+        color: "#6366f1", // Indigo
+        tip: "Political terminology is crucial for essays concerning state intervention, legal frameworks, and international relations.",
+        words: [
+            { word: "Autocracy", def: "System where one person holds all power", ex: "The transition from an autocracy to a functional democracy is often fraught with political instability." },
+            { word: "Legislation", def: "Laws made by a government", ex: "Progressive legislation is urgently required to close the gender pay gap." },
+            { word: "Sovereignty", def: "Supreme power of a state over itself", ex: "International treaties often require nations to compromise a degree of their absolute sovereignty." },
+            { word: "Bureaucracy", def: "Complex system of official rules and processes", ex: "Excessive governmental bureaucracy frequently stifles small business growth." },
+            { word: "Accountability", def: "Being responsible for one's actions", ex: "There must be strict mechanisms of accountability to prevent corruption among public officials." },
+            { word: "Transparency", def: "Openness in government decisions", ex: "Financial transparency is essential to maintain public trust in charitable organizations." },
+            { word: "Geopolitical", def: "Relating to politics influenced by geography", ex: "The energy crisis was exacerbated by escalating geopolitical tensions in the region." },
+            { word: "Referendum", def: "Public vote on a specific political question", ex: "The constitutional amendment was ultimately decided by a nationwide referendum." },
+            { word: "Devolution", def: "Transfer of power from central to local government", ex: "The devolution of power allows regional authorities to address local issues more effectively." },
+            { word: "Totalitarian", def: "System demanding complete obedience to the state", ex: "Totalitarian regimes typically rely on extensive censorship and state propaganda to maintain control." }
+        ]
+    },
+    {
+        id: "crime",
+        title: "Crime & Justice",
+        color: "#475569", // Slate/Grey
+        tip: "Legal and criminological vocabulary allows for a sophisticated analysis of the penal system and the psychological drivers of crime.",
+        words: [
+            { word: "Recidivism", def: "Tendency to reoffend after punishment", ex: "Countries that prioritize education within prisons generally experience significantly lower rates of recidivism." },
+            { word: "Deterrence", def: "Discouraging crime through fear of punishment", ex: "Opponents of the death penalty argue that it serves as an ineffective deterrence to violent crime." },
+            { word: "Rehabilitation", def: "Restoring a criminal to useful life", ex: "The primary objective of the penal system should be rehabilitation rather than mere retribution." },
+            { word: "Perpetrator", def: "Person who commits a crime", ex: "The justice system must ensure that perpetrators are held fully accountable for their actions." },
+            { word: "Incarceration", def: "State of being imprisoned", ex: "Mass incarceration has proven to be an unsustainable and costly approach to drug-related offenses." },
+            { word: "Acquittal", def: "Being found not guilty in court", ex: "The lack of definitive forensic evidence ultimately led to the defendant's acquittal." },
+            { word: "Jurisdiction", def: "Authority of a court over a legal matter", ex: "Cybercrime presents unique challenges as perpetrators often operate outside the local jurisdiction." },
+            { word: "Culpability", def: "Responsibility for a fault or wrong", ex: "The court must determine the exact degree of culpability before handing down a sentence." },
+            { word: "Punitive", def: "Intended as punishment", ex: "Overly punitive measures for minor offenses often do more harm to society than good." },
+            { word: "Reoffending", def: "Committing crimes again after release", ex: "A lack of employment opportunities post-release is a primary driver of reoffending." }
+        ]
+    }
+];
+
+// Initialize UI
+document.addEventListener('DOMContentLoaded', () => {
+    const filterContainer = document.getElementById('filter-container');
+    const categoriesContainer = document.getElementById('categories-container');
+
+    // Generate UI
+    vocabData.forEach(cat => {
+        // Create Filter Buttons
+        const btn = document.createElement('button');
+        btn.className = 'filter-btn';
+        btn.dataset.filter = cat.id;
+        btn.textContent = cat.title;
+        btn.style.borderColor = cat.color;
+        btn.style.color = cat.color;
+        
+        // Hover effects matching the category color
+        btn.addEventListener('mouseover', function() {
+            this.style.backgroundColor = cat.color;
+        });
+        btn.addEventListener('mouseout', function() {
+            if (!this.classList.contains('active')) {
+                this.style.backgroundColor = 'transparent';
+            }
+        });
+        filterContainer.appendChild(btn);
+
+        // Create Category Section
+        const section = document.createElement('section');
+        section.className = 'category-section';
+        section.id = `section-${cat.id}`;
+        
+        let wordsHtml = '';
+        cat.words.forEach(wordObj => {
+            wordsHtml += `
+                <div class="word-chip" style="border-top-color: ${cat.color};" onclick="this.classList.toggle('expanded')">
+                    <div class="chip-header">
+                        <span class="word-title" style="color: ${cat.color};">${wordObj.word}</span>
+                        <span class="toggle-icon">+</span>
+                    </div>
+                    <div class="chip-content">
+                        <div class="content-inner">
+                            <div class="definition">${wordObj.def}</div>
+                            <div class="example">" ${wordObj.ex} "</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        section.innerHTML = `
+            <div class="category-header" style="border-bottom-color: ${cat.color};">
+                <h2 class="category-title" style="color: ${cat.color};">${cat.title}</h2>
+                <p class="category-tip">Tip: ${cat.tip}</p>
+            </div>
+            <div class="words-grid">
+                ${wordsHtml}
+            </div>
+        `;
+        categoriesContainer.appendChild(section);
+    });
+
+    // Filter Logic
+    const allFilters = document.querySelectorAll('.filter-btn');
+    const allSections = document.querySelectorAll('.category-section');
+
+    allFilters.forEach(btn => {
+        btn.addEventListener('click', () => {
+            // Update active state
+            allFilters.forEach(f => {
+                f.classList.remove('active');
+                f.style.backgroundColor = 'transparent';
+            });
+            btn.classList.add('active');
+            
+            // Re-apply background color to active button based on its dataset
+            const filterId = btn.dataset.filter;
+            if(filterId === 'all') {
+                btn.style.backgroundColor = '#475569'; // Default dark grey for 'all'
+            } else {
+                const catInfo = vocabData.find(c => c.id === filterId);
+                btn.style.backgroundColor = catInfo.color;
+            }
+
+            // Show/Hide Sections
+            allSections.forEach(section => {
+                if (filterId === 'all' || section.id === `section-${filterId}`) {
+                    section.classList.remove('hidden');
+                } else {
+                    section.classList.add('hidden');
+                }
+            });
+        });
+    });
+});
+</script>
+</body>
+</html>
